@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-typedef ShoppingListAddedCallback = Function(String nameValue, double priceValue);
+typedef ShoppingListAddedCallback = Function(
+    String nameValue, double priceValue);
 
 class ShoppingListDialog extends StatefulWidget {
   const ShoppingListDialog({
@@ -19,9 +20,13 @@ class _ShoppingListDialogState extends State<ShoppingListDialog> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _priceController = TextEditingController();
   final ButtonStyle yesStyle = ElevatedButton.styleFrom(
-      textStyle: const TextStyle(fontSize: 20), backgroundColor: Colors.green.shade300, foregroundColor: Colors.black);
+      textStyle: const TextStyle(fontSize: 20),
+      backgroundColor: Colors.green.shade300,
+      foregroundColor: Colors.black);
   final ButtonStyle noStyle = ElevatedButton.styleFrom(
-      textStyle: const TextStyle(fontSize: 20), backgroundColor: Colors.red.shade300, foregroundColor: Colors.black);
+      textStyle: const TextStyle(fontSize: 20),
+      backgroundColor: Colors.red.shade300,
+      foregroundColor: Colors.black);
 
   String? _priceError;
 
@@ -52,7 +57,10 @@ class _ShoppingListDialogState extends State<ShoppingListDialog> {
       return;
     }
 
-    widget.onListAdded(name, parsedPrice, );
+    widget.onListAdded(
+      name,
+      parsedPrice,
+    );
     Navigator.pop(context);
   }
 
@@ -61,6 +69,7 @@ class _ShoppingListDialogState extends State<ShoppingListDialog> {
     return AlertDialog(
       title: const Text('Grocery To Add'),
       content: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           TextField(
             key: const Key('NameTextField'),
@@ -112,4 +121,3 @@ class _ShoppingListDialogState extends State<ShoppingListDialog> {
     );
   }
 }
-

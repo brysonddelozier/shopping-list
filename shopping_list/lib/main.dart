@@ -6,7 +6,6 @@ import 'package:shopping_list/widgets/shopping_list_groceries.dart';
 import 'package:shopping_list/widgets/shopping_list_dialog.dart';
 import 'package:shopping_list/widgets/shopping_list_wallet.dart';
 
-
 class ShoppingList extends StatefulWidget {
   const ShoppingList({super.key});
 
@@ -57,22 +56,12 @@ class _ShoppingListState extends State<ShoppingList> {
   }
 
   void _handleNewGrocery(String groceryText, double groceryPrice) {
-    if (groceryPrice > wallet.cash) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("You don't have enough cash in your wallet."),
-        ),
-      );
-      return;
-    }
-
     if (groceryText.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Enter a valid grocery name."),
         ),
       );
-      return;
     }
 
     setState(() {
@@ -115,66 +104,65 @@ class _ShoppingListState extends State<ShoppingList> {
           Padding(
             padding: const EdgeInsets.only(bottom: 50.0),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                ElevatedButton(
-                  key: const Key('AddGroceryButton'),
-                  style: ElevatedButton.styleFrom(
-                    fixedSize: const Size(160.0, 80.0),
-                    textStyle: const TextStyle(fontSize: 20),
-                    foregroundColor: Colors.black,
-                    backgroundColor: Colors.yellow.shade100,
-                    side: const BorderSide(
-                      color: Colors.yellow,
-                      width: 1.0,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton(
+                    key: const Key('AddGroceryButton'),
+                    style: ElevatedButton.styleFrom(
+                      fixedSize: const Size(160.0, 80.0),
+                      textStyle: const TextStyle(fontSize: 20),
+                      foregroundColor: Colors.black,
+                      backgroundColor: Colors.yellow.shade100,
+                      side: const BorderSide(
+                        color: Colors.yellow,
+                        width: 1.0,
+                      ),
                     ),
+                    onPressed: () {
+                      showDialog(
+                          context: context,
+                          builder: (_) {
+                            return ShoppingListDialog(
+                                onListAdded: _handleNewGrocery);
+                          });
+                    },
+                    child: const Text('Add Grocery'),
                   ),
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (_) {
-                        return ShoppingListDialog(onListAdded: _handleNewGrocery);
+                  ElevatedButton(
+                    key: const Key('CheckoutButton'),
+                    style: ElevatedButton.styleFrom(
+                      fixedSize: const Size(160.0, 80.0),
+                      textStyle: const TextStyle(fontSize: 20),
+                      foregroundColor: Colors.black,
+                      backgroundColor: Colors.green.shade100,
+                      side: const BorderSide(
+                        color: Colors.green,
+                        width: 1.0,
+                      ),
+                    ),
+                    onPressed: () {
+                      if (groceries.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('The list is already empty.'),
+                          ),
+                        );
+                        return;
                       }
-                    );
-                  },
-                  child: const Text('Add Grocery'),
-                ),
-                ElevatedButton(
-                  key: const Key('CheckoutButton'),
-                  style: ElevatedButton.styleFrom(
-                    fixedSize: const Size(160.0, 80.0),
-                    textStyle: const TextStyle(fontSize: 20),
-                    foregroundColor: Colors.black,
-                    backgroundColor: Colors.green.shade100,
-                    side: const BorderSide(
-                      color: Colors.green,
-                      width: 1.0,
-                    ),
-                  ),
-                  onPressed: () {
-                    if (groceries.isEmpty) {
+                      _handleCashOutGrocery();
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('The list is already empty.'),
+                          content:
+                              Text('You checked out. The list was cleared.'),
                         ),
                       );
-                      return;
-                    }
-                    _handleCashOutGrocery();
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('You checked out. The list was cleared.'),
-                      ),
-                    );
-                  },
-                  child: const Text('Checkout'),
-                ),
-              ]
-            ),
+                    },
+                    child: const Text('Checkout'),
+                  ),
+                ]),
           ),
         ],
       ),
-      
     );
   }
 }
@@ -183,5 +171,6 @@ void main() {
   runApp(const MaterialApp(
     title: 'Shopping List',
     home: ShoppingList(),
+    debugShowCheckedModeBanner: false,
   ));
 }
