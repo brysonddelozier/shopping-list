@@ -171,5 +171,6 @@ void main() {
   runApp(const MaterialApp(
     title: 'Shopping List',
     home: ShoppingList(),
+    debugShowCheckedModeBanner: false,
   ));
 }
