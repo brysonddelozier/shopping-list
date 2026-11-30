@@ -56,22 +56,12 @@ class _ShoppingListState extends State<ShoppingList> {
   }
 
   void _handleNewGrocery(String groceryText, double groceryPrice) {
-    if (groceryPrice > wallet.cash) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("You don't have enough cash in your wallet."),
-        ),
-      );
-      return;
-    }
-
     if (groceryText.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Enter a valid grocery name."),
         ),
       );
-      return;
     }
 
     setState(() {

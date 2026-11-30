@@ -55,7 +55,9 @@ class _ShoppingListWalletState extends State<ShoppingListWallet> {
             height: 80.0,
             margin: const EdgeInsets.fromLTRB(16, 24, 16, 4),
             decoration: BoxDecoration(
-              color: Colors.green.shade100,
+              color: widget.wallet.cash < 0
+                  ? Colors.red.shade100
+                  : Colors.green.shade100,
               border: Border(
                 top: BorderSide(width: 1.0, color: Colors.green.shade700),
                 bottom: BorderSide(width: 1.0, color: Colors.green.shade700),
@@ -73,7 +75,7 @@ class _ShoppingListWalletState extends State<ShoppingListWallet> {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  'Wallet: \$${widget.wallet.cash.toStringAsFixed(2)}',
+                  'Wallet: ${widget.wallet.cash < 0 ? '-\$' : '\$'}${widget.wallet.cash.abs().toStringAsFixed(2)}',
                   style: const TextStyle(
                     fontSize: 22,
                   ),
